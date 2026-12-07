@@ -4,8 +4,13 @@ import "../styles/LoadingBox.css"
 
 const LoadingBox = () => {
     return (
-        <div className="loading-box">
-            <LoopIcon/>
+        <div className="loading-box"
+        role="status"
+        aria-live="polite"
+        aria-busy="true"
+        data-testid="loading-indicator">
+            <LoopIcon aria-hidden="true"/>
+            <span className="visually-hidden">Loading</span>
         </div>
     )
 }

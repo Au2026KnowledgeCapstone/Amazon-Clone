@@ -43,8 +43,8 @@ const Register = (props) => {
 
 
     return (
-        <div className="register-container">
-            <form className="form" onSubmit={registerHandler}>
+        <div className="register-container" data-testid="register-page">
+            <form className="form" name="register" aria-label="Register" onSubmit={registerHandler} data-testid="register-form">
                 <div>
                     <h1>Register</h1>
                 </div>
@@ -54,8 +54,11 @@ const Register = (props) => {
                 <div className="form-ip-sec">
                     <label htmlFor="name">Name:</label>
                     <input type="text" id="name"
+                    name="name"
+                    autoComplete="name"
                     placeholder="Enter full name"
                     required
+                    data-testid="register-name-input"
                     onChange={(e) => setName(e.target.value)}>
                     </input>
                 </div>
@@ -63,8 +66,11 @@ const Register = (props) => {
                 <div className="form-ip-sec">
                     <label htmlFor="email">E-mail:</label>
                     <input type="email" id="email"
+                    name="email"
+                    autoComplete="email"
                     placeholder="Enter email"
                     required
+                    data-testid="register-email-input"
                     onChange={(e) => setEmail(e.target.value)}>
                     </input>
                 </div>
@@ -72,17 +78,23 @@ const Register = (props) => {
                 <div className="form-ip-sec">
                     <label htmlFor="password">Password:</label>
                     <input type="password" id="password"
+                    name="password"
+                    autoComplete="new-password"
                     placeholder="Enter password"
                     required
+                    data-testid="register-password-input"
                     onChange={(e) => setPassword(e.target.value)}>
                     </input>
                 </div>
 
                 <div className="form-ip-sec">
-                    <label htmlFor="confirmpassword">Password:</label>
+                    <label htmlFor="confirmpassword">Confirm password:</label>
                     <input type="password" id="confirmpassword"
+                    name="confirmpassword"
+                    autoComplete="new-password"
                     placeholder="Confirm password"
                     required
+                    data-testid="register-confirm-password-input"
                     onChange={(e) => setConfirmPassword(e.target.value)}>
                     </input>
                 </div>
@@ -90,7 +102,7 @@ const Register = (props) => {
 
                 <div>
                     <label/>
-                    <button className="submit-btn" type="submit">
+                    <button className="submit-btn" type="submit" data-testid="register-submit-button">
                         Register
                     </button>
                 </div>
@@ -98,7 +110,7 @@ const Register = (props) => {
                     <label/>
                     <div>
                         Already have an account?
-                        <Link to={`/signin?redirect=${redirect}`}>
+                        <Link to={`/signin?redirect=${redirect}`} data-testid="signin-link">
                             Sign In
                         </Link>
                     </div>

@@ -19,13 +19,13 @@ const OrderHistory = (props) => {
 
 
     return (
-        <div className="orderhistory-container">
+        <div className="orderhistory-container" data-testid="order-history-page">
             <h1>Order History</h1>
             {loading? <LoadingBox></LoadingBox>
             : error? <MessageBox variant="danger">{error}</MessageBox>
             : 
             (
-                <table className="table">
+                <table className="table" aria-label="Order history" data-testid="order-history-table" data-result-count={orders.length}>
                     <thead>
                         <tr>
                             <th>ID</th>
@@ -37,9 +37,8 @@ const OrderHistory = (props) => {
                         </tr>
                     </thead>
                     <tbody>
-                        {console.log(orders)}
                         {orders.map((order)=>(
-                            <tr key={order._id}>
+                            <tr key={order._id} data-testid="order-history-row" data-order-id={order._id}>
                                 <td>{order._id}</td>
                                 <td>{order.createdAt.substring(0,10)}</td>
                                 <td>$ {order.totalPrice}</td>
@@ -53,8 +52,11 @@ const OrderHistory = (props) => {
                                 </td>
                                 <td>
                                     <button type="button" className="order-details-btn"
+                                    aria-label={`View details for order ${order._id}`}
+                                    title="View order details"
+                                    data-testid="view-order-details-button"
                                     onClick={() => props.history.push(`/order/${order._id}`)}>
-                                        <InfoIcon/>
+                                        <InfoIcon aria-hidden="true"/>
                                     </button>
                                 </td>
                             </tr>

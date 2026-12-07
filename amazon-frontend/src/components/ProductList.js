@@ -21,15 +21,18 @@ const ProductList = () => {
 
     return (
 
-        <div className="home-product-container">
+        <div className="home-product-container" data-testid="product-list">
             {loading ? <LoadingBox />
             :
             error ? <MessageBox variant="danger">{error}</MessageBox>
             :
             (
                 <>
-                <h2 className="sec-title">Products</h2>
-                <div className="product-container">
+                <h2 className="sec-title" data-testid="product-list-heading">Products</h2>
+                <div className="product-container"
+                aria-label="All products"
+                data-testid="product-list-grid"
+                data-result-count={products.length}>
                     {products.map((product)=>{
                         return(
                             <Product key={product._id} product={product}/> 

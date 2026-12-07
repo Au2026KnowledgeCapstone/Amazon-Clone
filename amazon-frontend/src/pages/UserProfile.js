@@ -59,8 +59,8 @@ const UserProfile = () => {
     }
 
     return (
-        <div className="user-dets-container">
-           <form className="form" onSubmit={updateDetails}>
+        <div className="user-dets-container" data-testid="profile-page">
+           <form className="form" name="profile" aria-label="User profile" onSubmit={updateDetails} data-testid="profile-form">
             <h1>User Profile</h1>
             {
                 loading? <LoadingBox></LoadingBox>
@@ -76,9 +76,12 @@ const UserProfile = () => {
                     {successUpdate && <MessageBox variant="success">Profile updated successfully.</MessageBox>}
                     <div className="form-ip-sec">
                         <label htmlFor="name">Name:</label>
-                        <input type="name" id="name"
+                        <input type="text" id="name"
+                        name="name"
+                        autoComplete="name"
                         placeholder="Enter name"
                         value={name}
+                        data-testid="profile-name-input"
                         onChange={(e)=> setName(e.target.value)}>
                         </input>
                     </div>
@@ -86,8 +89,11 @@ const UserProfile = () => {
                     <div className="form-ip-sec">
                         <label htmlFor="email">E-mail:</label>
                         <input type="email" id="email"
+                        name="email"
+                        autoComplete="email"
                         placeholder="Enter email"
                         value={email}
+                        data-testid="profile-email-input"
                         onChange={(e)=> setEmail(e.target.value)}>
                         </input>
                     </div>
@@ -95,7 +101,10 @@ const UserProfile = () => {
                     <div className="form-ip-sec">
                         <label htmlFor="password">Password:</label>
                         <input type="password" id="password"
+                        name="password"
+                        autoComplete="new-password"
                         placeholder="Enter password"
+                        data-testid="profile-password-input"
                         onChange={(e)=> setPassword(e.target.value)}>
                         </input>
                     </div>
@@ -103,14 +112,17 @@ const UserProfile = () => {
                     <div className="form-ip-sec">
                         <label htmlFor="confirmpassword">Confirm password:</label>
                         <input type="password" id="confirmpassword"
-                        placeholder="Enter password"
+                        name="confirmpassword"
+                        autoComplete="new-password"
+                        placeholder="Confirm password"
+                        data-testid="profile-confirm-password-input"
                         onChange={(e)=> setConfirmPassword(e.target.value)}>
                         </input>
                     </div>
 
                     <div>
                     <label/>
-                    <button className="update-btn" type="submit">
+                    <button className="update-btn" type="submit" data-testid="profile-update-button">
                         Update Details
                     </button>
                 </div>

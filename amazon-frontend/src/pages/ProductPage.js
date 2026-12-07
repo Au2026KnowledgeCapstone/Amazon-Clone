@@ -16,9 +16,6 @@ const ProductPage = (props) => {
     const productDetails = useSelector((state) => state.productDetails);
     const {loading,error,product} = productDetails;
 
-    console.log(product);
-
-
     const [qty, setQty] = useState(1);
 
 
@@ -43,23 +40,26 @@ const ProductPage = (props) => {
             error ? <MessageBox variant="danger">{error}</MessageBox>
             :
             (
-                <div>
-                    <Link to="/" className="back-res">Back to result</Link>
+                <div data-testid="product-page"
+                data-product-id={product._id}
+                data-product-name={product.name}
+                data-product-price={product.price}>
+                    <Link to="/" className="back-res" data-testid="back-to-results-link">Back to result</Link>
                         <div className="row">
                             <div className="col-1">
-                            <img className= "large" src={product.image} alt=""/>
+                            <img className= "large" src={product.image} alt={product.name}/>
                         </div>
                         <div className="col-2">
                             <ul>
-                                <li className="pd-name">{product.name}</li>
+                                <li className="pd-name" data-testid="product-page-name">{product.name}</li>
                                 <li className="pd-rating">
                                     <Rating rating={product.rating}
                                     numRev={product.numRev} />
                                 </li>
-                                <li className="pd-price">${product.price}</li>
+                                <li className="pd-price" data-testid="product-page-price">${product.price}</li>
                                 <li className="pd-desc">
                                     Description :
-                                    <p>{product.description}</p>
+                                    <p data-testid="product-page-description">{product.description}</p>
                                 </li>
                             </ul>
                         </div>
@@ -68,15 +68,15 @@ const ProductPage = (props) => {
                                 <ul>
                                     <li>
                                         <p>Total amount</p>
-                                        <div className="price">${product.price*qty}</div>
+                                        <div className="price" data-testid="product-page-total">${product.price*qty}</div>
                                     </li>
                                     <li>
                                         <p>Stock</p>
                                         { product.stock > 10
-                                        ? (<span className="success">In stock</span>)
+                                        ? (<span className="success" data-testid="product-page-stock">In stock</span>)
                                         : product.stock < 10 && product.stock > 0
-                                        ? (<span className="m-success">Hurry! Few in stock</span>)
-                                        : (<span className="error">Out of stock</span>)
+                                        ? (<span className="m-success" data-testid="product-page-stock">Hurry! Few in stock</span>)
+                                        : (<span className="error" data-testid="product-page-stock">Out of stock</span>)
                                         }
                                     </li>
 
@@ -84,9 +84,16 @@ const ProductPage = (props) => {
                                         (product.stock > 0) && (
                                             <>
                                             <li>
-                                                <p>Qty</p>
+                                                <p>
+                                                    <label htmlFor="product-qty">Qty</label>
+                                                </p>
                                                 <div className="qty-select">
-                                                    <select value={qty} onChange={(e) => setQty(e.target.value)}>
+                                                    <select value={qty}
+                                                    id="product-qty"
+                                                    name="qty"
+                                                    aria-label="Quantity"
+                                                    data-testid="product-qty-select"
+                                                    onChange={(e) => setQty(e.target.value)}>
                                                         {
                                                             [...Array(product.stock).keys()].map((x)=>(
                                                                 <option key={x+1} value={x+1}>{x+1}</option>
@@ -96,7 +103,11 @@ const ProductPage = (props) => {
                                                 </div>
                                             </li>
                                             <li>
-                                                <button className="add-to-cart" onClick={addToCart}>
+                                                <button className="add-to-cart"
+                                                type="button"
+                                                aria-label={`Add ${product.name} to cart`}
+                                                data-testid="add-to-cart-button"
+                                                onClick={addToCart}>
                                                     Add to cart
                                                 </button>
                                             </li>

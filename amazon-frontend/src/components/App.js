@@ -27,8 +27,9 @@ const App = () => {
         <Router>
             <Header/>
 
+            <main id="main-content" data-testid="main-content">
             <Switch>
-                
+
                 <Route path="/" component={Home} exact></Route>
 
                 <Route exact path="/cart/:id?" component={Cart}></Route>
@@ -41,7 +42,9 @@ const App = () => {
                 <Route path="/order/:id" component={OrderDetails}></Route>
                 <Route path="/orderhistory" component={OrderHistory}></Route>
                 <PrivateRoute path="/profile" component={UserProfile}></PrivateRoute>
-                <Route path="/searchresults/:query" component={SearchResults} exact></Route>
+                {/* :query? so an empty search still lands on a real page
+                    instead of an unmatched /searchresults/ route. */}
+                <Route path="/searchresults/:query?" component={SearchResults} exact></Route>
                 
 
                 <Route path="/category/:cat" component={CategoryBasedPage} exact></Route>
@@ -52,7 +55,8 @@ const App = () => {
                 <Route path="/productlist" component={AllProducts}></Route>
 
             </Switch>
-            
+            </main>
+
             
             
 

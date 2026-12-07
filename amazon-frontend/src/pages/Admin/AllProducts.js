@@ -10,9 +10,9 @@ const AllProducts = () => {
     const {userInfo} = userSignin;
 
     return (
-        <div className="admin-orders-page-container">
+        <div className="admin-orders-page-container" data-testid="admin-products-page">
             <div className="header-sec">
-                <h2>Hello {userInfo.name}!</h2>
+                <h2 data-testid="admin-greeting">Hello {userInfo.name}!</h2>
             </div>
             
             <ProductList/>

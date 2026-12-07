@@ -23,6 +23,12 @@
     flex-basis: 76%;
 }
 
+.results-count{
+    margin: 10px 26px 0;
+    font-size: 16px;
+    color: #333333;
+}
+
 .search-product-container{
     margin: 60px 26px;
     display: grid;

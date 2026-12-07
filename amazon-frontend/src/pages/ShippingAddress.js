@@ -42,8 +42,8 @@ const ShippingAddress = (props) => {
         <div>
             <CheckoutSteps step1 step2></CheckoutSteps>
 
-            <div className="shipping-form-container">
-                <form className="form" onSubmit={submitHandler}>
+            <div className="shipping-form-container" data-testid="shipping-page">
+                <form className="form" name="shipping" aria-label="Shipping address" onSubmit={submitHandler} data-testid="shipping-form">
                     <div>
                         <h1>Shipping Address</h1>
                     </div>
@@ -51,6 +51,8 @@ const ShippingAddress = (props) => {
                     <div className="form-ip-sec">
                         <label htmlFor="fullName">Full name:</label>
                         <input type="text" id="fullName" placeholder="Enter full name"
+                        name="fullName"
+                        data-testid="shipping-fullname-input"
                         value={fullName} onChange={(e) => setFullName(e.target.value)}
                         required>
                         </input>
@@ -59,6 +61,8 @@ const ShippingAddress = (props) => {
                     <div className="form-ip-sec">
                         <label htmlFor="address">Address:</label>
                         <input type="text" id="address" placeholder="Enter address"
+                        name="address"
+                        data-testid="shipping-address-input"
                         value={address} onChange={(e) => setAddress(e.target.value)}
                         required>
                         </input>
@@ -67,6 +71,8 @@ const ShippingAddress = (props) => {
                     <div className="form-ip-sec">
                         <label htmlFor="city">City:</label>
                         <input type="text" id="city" placeholder="Enter city"
+                        name="city"
+                        data-testid="shipping-city-input"
                         value={city} onChange={(e) => setCity(e.target.value)}
                         required>
                         </input>
@@ -75,6 +81,8 @@ const ShippingAddress = (props) => {
                     <div className="form-ip-sec">
                         <label htmlFor="postalcode">Postal Code:</label>
                         <input type="text" id="postalcode" placeholder="Enter postalcode"
+                        name="postalcode"
+                        data-testid="shipping-postalcode-input"
                         value={postalcode} onChange={(e) => setPostalCode(e.target.value)}
                         required>
                         </input>
@@ -83,6 +91,8 @@ const ShippingAddress = (props) => {
                     <div className="form-ip-sec">
                         <label htmlFor="country">Country:</label>
                         <input type="text" id="country" placeholder="Enter country"
+                        name="country"
+                        data-testid="shipping-country-input"
                         value={country} onChange={(e) => setCountry(e.target.value)}
                         required>
                         </input>
@@ -90,7 +100,7 @@ const ShippingAddress = (props) => {
 
                     <div>
                         <label/>
-                        <button type="submit" className="continue-btn">
+                        <button type="submit" className="continue-btn" data-testid="shipping-continue-button">
                             Continue
                         </button>
                     </div>

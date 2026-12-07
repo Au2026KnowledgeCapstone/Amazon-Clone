@@ -50,7 +50,7 @@ const PlaceOrder = (props) => {
     }, [dispatch, order, props.history, success])
 
     return (
-        <div>
+        <div data-testid="place-order-page">
             <CheckoutSteps step1 step2 step3 step4></CheckoutSteps>
 
             <div className="row-container">
@@ -85,16 +85,16 @@ const PlaceOrder = (props) => {
                                 <ul>
                                 {
                                     cart.cartItems.map((item)=>(
-                                        <li key={item.product}>
+                                        <li key={item.product} data-testid="order-item" data-product-id={item.product} data-product-name={item.name}>
                                             <div className="row1 order-row1">
                                                 <div className="small">
                                                     <img src={item.image}
-                                                    alt= ""
+                                                    alt={item.name}
                                                     ></img>
                                                 </div>
                                     
                                                 <div className="min-30">
-                                                    <Link to={`/products/product/${item.product}`}>{item.name}</Link>
+                                                    <Link to={`/products/product/${item.product}`} data-testid="order-item-link">{item.name}</Link>
                                                 </div>
                                                 
                                                 <p>{item.qty} x ${item.price} = ${item.price*item.qty}</p>
@@ -117,31 +117,32 @@ const PlaceOrder = (props) => {
                             </li>
                             <li>
                                 <p>Items</p>
-                                <p>${cart.itemsPrice.toFixed(2)}</p>
+                                <p data-testid="summary-items-price">${cart.itemsPrice.toFixed(2)}</p>
                             </li>
                             <li>
                                 <p>Shipping</p>
-                                <p>${cart.shippingPrice.toFixed(2)}</p>
+                                <p data-testid="summary-shipping-price">${cart.shippingPrice.toFixed(2)}</p>
                             </li>
                             <li>
                                 <p>Tax</p>
-                                <p>${cart.taxPrice.toFixed(2)}</p>
+                                <p data-testid="summary-tax-price">${cart.taxPrice.toFixed(2)}</p>
                             </li>
                             <li>
                                 <p><strong>Total</strong></p>
-                                <p><strong>${cart.totalPrice.toFixed(2)}</strong></p>
+                                <p data-testid="summary-total-price"><strong>${cart.totalPrice.toFixed(2)}</strong></p>
                             </li>
 
                             <li>
                                 <button type="button" onClick={placeOrder}
                                 disabled = {cart.cartItems.length === 0}
-                                className="placeorder-btn">
+                                className="placeorder-btn"
+                                data-testid="place-order-button">
                                     Place order
                                 </button>
                             </li>
                             <li>
                                 {loading && <LoadingBox></LoadingBox>}
-                                {error && <MessageBox variant="danger"></MessageBox>}
+                                {error && <MessageBox variant="danger">{error}</MessageBox>}
                             </li>
 
                             

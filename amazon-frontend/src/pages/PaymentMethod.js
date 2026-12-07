@@ -27,15 +27,18 @@ const PaymentMethod = (props) => {
         <div>
             <CheckoutSteps step1 step2 step3/>
 
-            <div className="pay-method-container">
-                <form className="form" onSubmit={submitMethod}>
+            <div className="pay-method-container" data-testid="payment-page">
+                <form className="form" name="payment" aria-label="Payment method" onSubmit={submitMethod} data-testid="payment-form">
                     <div>
                         <h1>Payment Method</h1>
                     </div>
 
                     <div className="select-method-ip">
                         <input type="radio" id="paypal" value="PayPal"
-                            name="paymentMethod" required checked
+                            name="paymentMethod" required
+                            checked={method === 'PayPal'}
+                            aria-label="PayPal"
+                            data-testid="payment-method-paypal"
                             onChange = {(e) => setMethod(e.target.value)}>
                         </input>
                         <label htmlFor="paypal">
@@ -46,6 +49,9 @@ const PaymentMethod = (props) => {
                     <div className="select-method-ip">
                         <input type="radio" id="stripe" value="Stripe"
                             name="paymentMethod" required
+                            checked={method === 'Stripe'}
+                            aria-label="Stripe"
+                            data-testid="payment-method-stripe"
                             onChange = {(e) => setMethod(e.target.value)}>
                         </input>
                         <label htmlFor="stripe">
@@ -55,7 +61,7 @@ const PaymentMethod = (props) => {
 
                     <div>
                         <label/>
-                        <button className="submit-btn" type="submit">
+                        <button className="submit-btn" type="submit" data-testid="payment-continue-button">
                             Continue
                         </button>
                     </div>

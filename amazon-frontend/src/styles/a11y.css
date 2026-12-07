@@ -1,0 +1,24 @@
+/* Screen-reader-only text. Used to give icon-only controls and live regions a
+   readable name without changing the visual design. */
+.visually-hidden{
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* Keyboard focus needs to stay visible: several controls in this app set
+   outline: 0 for the mouse case. */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+[tabindex]:focus-visible{
+    outline: 3px solid #f0c040;
+    outline-offset: 2px;
+}

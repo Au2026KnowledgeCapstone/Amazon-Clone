@@ -36,8 +36,8 @@ const SignIn = (props) => {
 
 
     return (
-        <div className="signin-container">
-            <form className="form" onSubmit={signInHandler}>
+        <div className="signin-container" data-testid="signin-page">
+            <form className="form" name="signin" aria-label="Sign in" onSubmit={signInHandler} data-testid="signin-form">
                 <div>
                     <h1>Sign In</h1>
                 </div>
@@ -46,8 +46,11 @@ const SignIn = (props) => {
                 <div className="form-ip-sec">
                     <label htmlFor="email">E-mail:</label>
                     <input type="email" id="email"
+                    name="email"
+                    autoComplete="email"
                     placeholder="Enter email"
                     required
+                    data-testid="signin-email-input"
                     onChange={(e) => setEmail(e.target.value)}>
                     </input>
                 </div>
@@ -55,14 +58,17 @@ const SignIn = (props) => {
                 <div className="form-ip-sec">
                     <label htmlFor="password">Password:</label>
                     <input type="password" id="password"
+                    name="password"
+                    autoComplete="current-password"
                     placeholder="Enter password"
                     required
+                    data-testid="signin-password-input"
                     onChange={(e) => setPassword(e.target.value)}>
                     </input>
                 </div>
                 <div>
                     <label/>
-                    <button className="submit-btn" type="submit">
+                    <button className="submit-btn" type="submit" data-testid="signin-submit-button">
                         Sign In
                     </button>
                 </div>
@@ -70,7 +76,7 @@ const SignIn = (props) => {
                     <label/>
                     <div>
                         New user?
-                        <Link to={`/register?redirect=${redirect}`}>
+                        <Link to={`/register?redirect=${redirect}`} data-testid="create-account-link">
                             Create Account
                         </Link>
                     </div>

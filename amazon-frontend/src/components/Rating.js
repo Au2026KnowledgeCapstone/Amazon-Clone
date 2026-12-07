@@ -3,58 +3,60 @@ import StarIcon from '@material-ui/icons/Star';
 import StarBorderIcon from '@material-ui/icons/StarBorder';
 import StarHalfIcon from '@material-ui/icons/StarHalf';
 import "../styles/Rating.css"
-import Product from './Product';
 
 
 const Rating = (props) => {
-    
+
     const {rating, numRev} = props;
 
     return (
-        <div className="rating-container">
+        <div className="rating-container" data-testid="rating" data-rating={rating} data-reviews={numRev}>
 
-            <div className="rating">
+            <div className="rating"
+            role="img"
+            aria-label={`Rated ${rating} out of 5`}
+            data-testid="rating-stars">
                 { (rating>=1)
-                ? <StarIcon/>
+                ? <StarIcon aria-hidden="true"/>
                 : (rating === 0.5)
-                ? <StarHalfIcon/>
-                : <StarBorderIcon/>
+                ? <StarHalfIcon aria-hidden="true"/>
+                : <StarBorderIcon aria-hidden="true"/>
                 }
 
                 { (rating>=2)
-                ? <StarIcon/>
+                ? <StarIcon aria-hidden="true"/>
                 : (rating === 1.5)
-                ? <StarHalfIcon/>
-                : <StarBorderIcon/>
+                ? <StarHalfIcon aria-hidden="true"/>
+                : <StarBorderIcon aria-hidden="true"/>
                 }
 
                 { (rating>=3)
-                ? <StarIcon/>
+                ? <StarIcon aria-hidden="true"/>
                 : (rating === 2.5)
-                ? <StarHalfIcon/>
-                : <StarBorderIcon/>
+                ? <StarHalfIcon aria-hidden="true"/>
+                : <StarBorderIcon aria-hidden="true"/>
                 }
 
                 { (rating>=4)
-                ? <StarIcon/>
+                ? <StarIcon aria-hidden="true"/>
                 : (rating === 3.5)
-                ? <StarHalfIcon/>
-                : <StarBorderIcon/>
+                ? <StarHalfIcon aria-hidden="true"/>
+                : <StarBorderIcon aria-hidden="true"/>
                 }
 
                 { (rating===5)
-                ? <StarIcon/>
+                ? <StarIcon aria-hidden="true"/>
                 : (rating === 4.5)
-                ? <StarHalfIcon/>
-                : <StarBorderIcon/>
+                ? <StarHalfIcon aria-hidden="true"/>
+                : <StarBorderIcon aria-hidden="true"/>
                 }
             </div>
 
-            <span>{numRev} reviews</span>
+            <span data-testid="rating-review-count">{numRev} reviews</span>
 
 
         </div>
-        
+
     )
 }
 
